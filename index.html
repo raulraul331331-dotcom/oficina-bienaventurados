@@ -149,8 +149,8 @@ document.querySelectorAll("[data-agent]").forEach(b=>b.addEventListener("click",
 document.getElementById("toggle-demo").addEventListener("click",()=>{demoMode=!demoMode;meeting=null;selectedDeposit=null;renderBoard();if(panel.classList.contains("open"))renderPanel();showToast(demoMode?"Modo DEMO activado. Todos los ejemplos están identificados como ficticios.":"Vista REAL: sin conexión. La bandeja real requiere revisión manual.")});
 document.getElementById("call-meeting").addEventListener("click",openMeetingModal);document.getElementById("board-meeting").addEventListener("click",openMeetingModal);document.getElementById("open-general").addEventListener("click",()=>openAgent("general"));document.getElementById("close-panel").addEventListener("click",()=>panel.classList.remove("open"));document.addEventListener("keydown",e=>{if(e.key==="Escape"){panel.classList.remove("open");closeModal()}});document.getElementById("modal-backdrop").addEventListener("click",e=>{if(e.target.id==="modal-backdrop")closeModal()});
 renderBoard();
-function patrolOffice(){if(meeting||walkingAgent)return;const ids=["general","commercial","finance","operations","marketing","deposits"];walkingAgent=ids[Math.floor(Math.random()*ids.length)];renderBoard();setTimeout(()=>{walkingAgent=null;renderBoard()},4800)}
-setTimeout(patrolOffice,1800);setInterval(patrolOffice,9000);
+function patrolOffice(){if(meeting||walkingAgent)return;const ids=["general","commercial","finance","operations","marketing","deposits"];walkingAgent=ids[Math.floor(Math.random()*ids.length)];renderBoard();setTimeout(()=>{walkingAgent=null;renderBoard()},3800)}
+setTimeout(patrolOffice,3000);setInterval(patrolOffice,15000);
 </script>
 </body>
 </html>
